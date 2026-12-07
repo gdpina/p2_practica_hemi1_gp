@@ -1,24 +1,25 @@
 package ec.edu.uce.pa.paquete.interceptor;
 
-import ec.edu.uce.pa.paquete.Usuario;
 import jakarta.annotation.Priority;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
 @Interceptor 
-@Auditoria 
+@MedirTiempo 
 @Priority(Interceptor.Priority.APPLICATION +20)
-public class AuditoriaInterceptor {
+public class MedirTiempoInterceptor {
 
     @AroundInvoke 
     public Object invocar(InvocationContext context) throws Exception{
 
-        Object resultado = context.proceed();
-        
-        Usuario usuario = (Usuario) context.getParameters()[0];
+        long ini = System.currentTimeMillis();
 
-        System.out.println("[Auditando] a: " + usuario.getNombre() + " con ID: " + usuario.getId());
+        Object resultado = context.proceed();
+
+        long fin = System.currentTimeMillis();
+
+        System.out.println("TiempoMedido: " + (fin-ini));
 
         return resultado;
     }
