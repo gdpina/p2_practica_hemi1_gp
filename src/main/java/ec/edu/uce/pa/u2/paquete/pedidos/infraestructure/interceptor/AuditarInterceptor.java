@@ -1,6 +1,5 @@
 package ec.edu.uce.pa.u2.paquete.pedidos.infraestructure.interceptor;
 
-
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -28,19 +27,19 @@ public class AuditarInterceptor {
         Long inicio = System.currentTimeMillis();
         Object resultado = context.proceed();
         Long fin = System.currentTimeMillis();
+        Long tiempo = (fin - inicio);
+        System.out.println("Tiempo de Ejecucion: " + tiempo + " ms" + "Nombre del Medodo:" + nombreMetodo );
 
-        Long tiempoEjecucion = (fin - inicio);
-        LocalDateTime fecha = LocalDateTime.now();
-        System.out.println("Tiempo de ejecucion: " + tiempoEjecucion + " ms" + " y Nombre del metodo: " + nombreMetodo);
-        System.out.println("Fecha y Hora: " + fecha);
+        Auditoria auditoria = new Auditoria();
+        auditoria.setNombreMetodo(nombreMetodo);
+        auditoria.setArgumentos(Arrays.toString(context.getParameters()));
+        auditoria.setFechaEjecucion(LocalDateTime.now());
+        auditoria.setTiempoEjecucion(tiempo);
+        this.auditoriaRepository.created(auditoria);
 
-        Auditoria auditar = new Auditoria();
-        auditar.setNombreMetodo(nombreMetodo);
-        auditar.setArgumentos(Arrays.toString(context.getParameters()));
-        auditar.setFechaHoraEjecucion(fecha);
-        auditar.setTiempoDeEjecucion(tiempoEjecucion);
-        this.auditoriaRepository.created(auditar);
 
         return resultado;
     }
+    
+
 }

@@ -15,22 +15,22 @@ import jakarta.persistence.Table;
 public class Auditoria {
 
     @Id
-    @Column(name ="audi_id")
+    @Column(name = "audi_id")
     @SequenceGenerator(name = "audi_seq", sequenceName = "audi_seq_db", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "audi_seq")
     private Integer id;
 
-    @Column(name ="audi_nombreMetodo")
+    @Column(name = "audi_nombreMetodo")
     private String nombreMetodo;
 
-    @Column(name ="audi_argumentos")
+    @Column(name = "audi_argumentos")
     private String argumentos;
 
-    @Column(name ="audi_tiempoejecucion")
-    private Long tiempoDeEjecucion;
+    @Column(name = "audi_fechaEjecucion")
+    private LocalDateTime fechaEjecucion;
 
-    @Column(name ="audi_fechaHoraEjecucion")
-    private LocalDateTime fechaHoraEjecucion;
+    @Column(name = "audi_tiempoEjecucion")
+    private Long tiempoEjecucion;
 
     public Integer getId() {
         return id;
@@ -56,21 +56,22 @@ public class Auditoria {
         this.argumentos = argumentos;
     }
 
-    public Long getTiempoDeEjecucion() {
-        return tiempoDeEjecucion;
+    public LocalDateTime getFechaEjecucion() {
+        return fechaEjecucion;
     }
 
-    public void setTiempoDeEjecucion(Long tiempoDeEjecucion) {
-        this.tiempoDeEjecucion = tiempoDeEjecucion;
+    public void setFechaEjecucion(LocalDateTime fechaEjecucion) {
+        this.fechaEjecucion = fechaEjecucion;
     }
 
-    public LocalDateTime getFechaHoraEjecucion() {
-        return fechaHoraEjecucion;
+    public Long getTiempoEjecucion() {
+        return tiempoEjecucion;
     }
 
-    public void setFechaHoraEjecucion(LocalDateTime fechaHoraEjecucion) {
-        this.fechaHoraEjecucion = fechaHoraEjecucion;
+    public void setTiempoEjecucion(Long tiempoEjecucion) {
+        this.tiempoEjecucion = tiempoEjecucion;
     }
 
     
+
 }

@@ -7,7 +7,7 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 
 @ApplicationScoped
-public class AuditoriaRepositoryImpl implements AuditoriaRepository{
+public class AuditoriaRepositoryImpl implements AuditoriaRepository {
 
     @Inject
     private EntityManager entityManager;
@@ -16,6 +16,5 @@ public class AuditoriaRepositoryImpl implements AuditoriaRepository{
     public void created(Auditoria auditoria) {
         this.entityManager.persist(auditoria);
     }
-
 
 }

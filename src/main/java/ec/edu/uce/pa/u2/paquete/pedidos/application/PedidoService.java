@@ -26,10 +26,6 @@ public class PedidoService {
         return this.pedidoRepository.read(id);
     }
 
-    public Optional<Pedido> buscarPorNumero(String numero) {
-        return this.pedidoRepository.readPorNumero(numero);
-    }
-
     @Auditar
     public void actualizar(Pedido pedido){
         this.pedidoRepository.update(pedido);
@@ -40,46 +36,15 @@ public class PedidoService {
         this.pedidoRepository.delete(id);
     }
 
-    public List<Pedido> buscarPorPrecio(Double precio) {
-       return this.pedidoRepository.readByPrecio(precio);
+    public Optional<Pedido> buscarPorNumero(String numero){
+        return this.pedidoRepository.readByNumero(numero);
     }
 
-    public Optional<Pedido> buscarPorPalabra(String producto) {
-        return this.pedidoRepository.readPorTxt(producto);
-    }
-
-    public List<Pedido> readByRango(Double minimo, Double maximo) {
-        return this.pedidoRepository.readByRango(minimo, maximo);
-    }
-
-    
-    public List<Pedido> readByCliente(String cliente) {
-        return this.pedidoRepository.readByCliente(cliente);
-    }
-    
-    
-    public List<Pedido> readByPrecioN(Double precio) {
-        return this.pedidoRepository.readByPrecioN(precio);
-    }
-
-    
-    public List<Pedido> readByProducto(String producto) {
-        return this.pedidoRepository.readByProducto(producto);
+    public List<Pedido> readbyPrecioC(Double precio) {
+        return this.pedidoRepository.readbyPrecioC(precio);
     }
 
     public Long count(){
         return this.pedidoRepository.count();
-    }
-
-    public Double avg(){
-        return this.pedidoRepository.avg();
-    }
-
-    public Double suma(){
-        return this.pedidoRepository.suma();
-    }
-
-    public Double min(){
-        return this.pedidoRepository.min();
     }
 }
